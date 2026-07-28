@@ -6,6 +6,7 @@ import com.playground.vault.dto.OAuth2LoginRequestDto;
 import com.playground.vault.dto.RegisterRequestDto;
 import com.playground.vault.service.AuthService;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,17 +21,17 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<AuthResponseDto> register(@RequestBody RegisterRequestDto request, HttpServletRequest httpRequest) {
+    public ResponseEntity<AuthResponseDto> register(@Valid @RequestBody RegisterRequestDto request, HttpServletRequest httpRequest) {
         return ResponseEntity.ok(authService.register(request, httpRequest));
     }
 
     @PostMapping("/login")
-    public ResponseEntity<AuthResponseDto> login(@RequestBody LoginRequestDto request, HttpServletRequest httpRequest) {
+    public ResponseEntity<AuthResponseDto> login(@Valid @RequestBody LoginRequestDto request, HttpServletRequest httpRequest) {
         return ResponseEntity.ok(authService.login(request, httpRequest));
     }
 
     @PostMapping("/oauth2")
-    public ResponseEntity<AuthResponseDto> oauth2Login(@RequestBody OAuth2LoginRequestDto request,
+    public ResponseEntity<AuthResponseDto> oauth2Login(@Valid @RequestBody OAuth2LoginRequestDto request,
                                                        HttpServletRequest httpRequest) {
         return ResponseEntity.ok(authService.processOAuth2Login(request, httpRequest));
     }
