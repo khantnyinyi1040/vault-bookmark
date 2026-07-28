@@ -1,0 +1,6 @@
+package com.playground.vault.entity.enums;
+
+public enum Role {
+    ROLE_USER,
+    ROLE_ADMIN
+}
